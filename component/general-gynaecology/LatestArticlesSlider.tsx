@@ -5,7 +5,7 @@ import { ArrowRight, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { blogArticles } from "@/data/blogArticles";
+import { blogs } from "@/component/blog/blogs";
 
 const LatestArticlesSlider = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -68,7 +68,7 @@ const LatestArticlesSlider = () => {
           className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {blogArticles.map((article, index) => {
+          {blogs.map((article, index) => {
             const ArticleIcon = article.icon;
             return (
               <ScrollMotion

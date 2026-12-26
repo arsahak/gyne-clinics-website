@@ -11,6 +11,7 @@ interface CommonHeroProps {
   subtitle?: string;
   breadcrumbs?: { label: string; href: string }[];
   images: string[];
+  compact?: boolean; // shorter hero with a smaller heading (used by the blog)
 }
 
 const CommonHero = ({
@@ -18,6 +19,7 @@ const CommonHero = ({
   subtitle,
   breadcrumbs = [],
   images,
+  compact = false,
 }: CommonHeroProps) => {
   const [currentImage, setCurrentImage] = useState(0);
   const [imagesLoaded, setImagesLoaded] = useState<Set<number>>(new Set());
@@ -120,7 +122,13 @@ const CommonHero = ({
   );
 
   return (
-    <section className="relative h-[55vh] min-h-[500px] lg:h-[65vh] w-full overflow-hidden flex items-center justify-center mt-[50px] md:mt-[130px]">
+    <section
+      className={`relative ${
+        compact
+          ? "min-h-[320px] lg:min-h-[360px] pt-24 pb-12 md:py-12"
+          : "h-[55vh] min-h-[500px] lg:h-[65vh]"
+      } w-full overflow-hidden flex items-center justify-center mt-[50px] md:mt-[130px]`}
+    >
       {/* --- BACKGROUND LAYER --- */}
       <div className="absolute inset-0 w-full h-full z-0 bg-black">
         {/* Loading placeholder */}
@@ -141,7 +149,7 @@ const CommonHero = ({
               src={images[currentImage]}
               alt={`Hero Background ${currentImage + 1}`}
               fill
-              className="object-cover"
+              className={`object-cover ${compact ? "object-[center_8%]" : ""}`}
               priority={currentImage === 0}
               quality={90}
               sizes="100vw"
@@ -181,7 +189,9 @@ const CommonHero = ({
       </div>
 
       {/* --- CONTENT LAYER --- */}
-      <div className="container mx-auto px-4 relative z-20 mt-10">
+      <div
+        className={`container mx-auto px-4 relative z-20 ${compact ? "" : "mt-10"}`}
+      >
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -223,7 +233,11 @@ const CommonHero = ({
           {/* Main Title */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 font-heading tracking-tight leading-[1.1] drop-shadow-2xl will-change-transform"
+            className={`${
+              compact
+                ? "text-3xl sm:text-4xl lg:text-5xl leading-tight"
+                : "text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1]"
+            } font-bold text-white mb-6 font-heading tracking-tight drop-shadow-2xl will-change-transform`}
           >
             {title}
           </motion.h1>
@@ -232,7 +246,7 @@ const CommonHero = ({
           {subtitle && (
             <motion.p
               variants={itemVariants}
-              className="text-lg md:text-xl lg:text-2xl text-white/90 font-normal leading-relaxed max-w-2xl mx-auto drop-shadow-lg"
+              className={`text-lg md:text-xl ${compact ? "" : "lg:text-2xl"} text-white/90 font-normal leading-relaxed max-w-2xl mx-auto drop-shadow-lg`}
             >
               {subtitle}
             </motion.p>

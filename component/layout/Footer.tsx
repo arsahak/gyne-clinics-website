@@ -115,6 +115,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-slate-400">
               <FooterLink href="/location">Location</FooterLink>
               <FooterLink href="/faq">FAQ</FooterLink>
+              <FooterLink href="/blog">Blog</FooterLink>
               <FooterLink href="https://whpstore.org/en-gb">
                 WHP Store
               </FooterLink>
