@@ -422,10 +422,10 @@ const PrivacyPolicyDetilas = () => {
                 <div>
                   <p className="font-semibold text-gray-900">Phone</p>
                   <a
-                    href="tel:+447538295504"
+                    href="tel:+447418626100"
                     className="text-primary hover:underline"
                   >
-                    07538 295504
+                    07418 626100
                   </a>
                 </div>
               </div>

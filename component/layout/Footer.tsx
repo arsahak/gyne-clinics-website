@@ -197,19 +197,19 @@ const Footer = () => {
                     <Phone size={16} />
                   </div>
                   <a
-                    href="tel:+447554228100"
+                    href="tel:+447418626100"
                     className="hover:text-white transition"
                   >
-                    07538 295504
+                    07418 626100
                   </a>
                   {/* WhatsApp hidden — number temporarily unavailable
                   <a
-                    href="https://wa.me/447538295504"
+                    href="https://wa.me/447418626100"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-white transition flex items-center gap-2"
                   >
-                    WhatsApp: 07538 295504
+                    WhatsApp: 07418 626100
                   </a>
                   */}
                 </div>

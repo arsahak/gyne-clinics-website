@@ -20,23 +20,23 @@ const LOCATIONS = [
   {
     city: "London",
     address: "10, Harley Street,\nLondon W1G 9PF",
-    whatsapp: "07538 295504",
-    phone: "07538 295504",
+    whatsapp: "07418 626100",
+    phone: "07418 626100",
     email: "info@gyneclinics.com",
   },
   {
     city: "Leeds",
     address: "Leeds Private Hospital\nRed Hall Lane\nLeeds. LS17 8NB",
-    whatsapp: "07538 295504",
-    phone: "07538 295504",
+    whatsapp: "07418 626100",
+    phone: "07418 626100",
     email: "info@gyneclinics.com",
   },
   {
     city: "Manchester",
     address:
       "Manchester Private Hospital\nNew Court, Regent Place,\nWindsor Street, Salford\nManchester. M5 4HB",
-    whatsapp: "07538 295504",
-    phone: "07538 295504",
+    whatsapp: "07418 626100",
+    phone: "07418 626100",
     email: "info@gyneclinics.com",
   },
 ];
